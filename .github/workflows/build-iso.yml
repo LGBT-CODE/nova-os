@@ -36,10 +36,10 @@ jobs:
           mkdir -p config/bootloaders/isolinux
           cp -a /usr/share/live/build/bootloaders/isolinux/. config/bootloaders/isolinux/
 
-          # Debian/Ubuntu now store these two binaries outside the old paths
-          # referenced by live-build's bundled symlinks.
-          ln -sfn /usr/lib/ISOLINUX/isolinux.bin config/bootloaders/isolinux/isolinux.bin
-          ln -sfn /usr/lib/syslinux/modules/bios/vesamenu.c32 config/bootloaders/isolinux/vesamenu.c32
+          # Replace live-build's obsolete symlinks with real files from the
+          # current Debian/Ubuntu package locations.
+          install -m 0644 /usr/lib/ISOLINUX/isolinux.bin config/bootloaders/isolinux/isolinux.bin
+          install -m 0644 /usr/lib/syslinux/modules/bios/vesamenu.c32 config/bootloaders/isolinux/vesamenu.c32
 
           # Debian mode does not generate bootlogo, but this live-build
           # version unconditionally unpacks it. Supply a valid empty cpio.
