@@ -1,0 +1,50 @@
+name: Build NOVA OS ISO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-iso-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install live-build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso             isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin             grub-efi-amd64-signed dosfstools mtools
+
+      - name: Configure Debian Live
+        run: |
+          lb config             --distribution trixie             --architectures amd64             --binary-images iso-hybrid             --archive-areas "main contrib non-free non-free-firmware"             --debian-installer false             --bootappend-live "boot=live components locales=fr_FR.UTF-8 keyboard-layouts=fr"
+
+      - name: Build ISO
+        run: sudo lb build
+
+      - name: Rename image
+        run: |
+          ISO="$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
+          test -n "$ISO"
+          mv "$ISO" NOVA-OS-amd64-live.iso
+          sha256sum NOVA-OS-amd64-live.iso > NOVA-OS-amd64-live.iso.sha256
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-OS-amd64-live
+          path: |
+            NOVA-OS-amd64-live.iso
+            NOVA-OS-amd64-live.iso.sha256
+          if-no-files-found: error
+          retention-days: 14
