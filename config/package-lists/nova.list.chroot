@@ -1,4 +1,7 @@
 linux-image-amd64
+# Keep Debian Live on systemd; the sysvinit backend can remove LightDM.
+systemd-sysv
+live-config-systemd
 # Required by Debian Live's local Syslinux theme and hybrid ISO finalization
 isolinux
 syslinux-utils
