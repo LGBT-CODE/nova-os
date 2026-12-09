@@ -23,7 +23,33 @@ jobs:
       - name: Install live-build tools and Debian keyring
         run: |
           sudo apt-get update
-          sudo apt-get install -y live-build debootstrap debian-archive-keyring squashfs-tools xorriso isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin grub-efi-amd64-signed dosfstools mtools
+          sudo apt-get install -y \
+            live-build debootstrap debian-archive-keyring \
+            squashfs-tools xorriso isolinux syslinux-common syslinux \
+            grub-pc-bin grub-efi-amd64-bin grub-efi-amd64-signed \
+            dosfstools mtools
+
+      - name: Verify bootloader packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Installed bootloader package files:"
+          dpkg -L isolinux syslinux-common syslinux | grep -E '/(isolinux\.bin|vesamenu\.c32)$' || true
+          ISOLINUX_BIN="$(find /usr -name isolinux.bin -print -quit 2>/dev/null || true)"
+          VESAMENU="$(find /usr -name vesamenu.c32 -print -quit 2>/dev/null || true)"
+          if [[ -z "$ISOLINUX_BIN" || -z "$VESAMENU" ]]; then
+            echo "::error::Syslinux boot files are missing from the runner."
+            echo "isolinux.bin candidates:"
+            find /usr -iname '*isolinux*' -o -iname '*vesamenu*' 2>/dev/null | head -100 || true
+            exit 1
+          fi
+          echo "Using isolinux: $ISOLINUX_BIN"
+          echo "Using vesamenu: $VESAMENU"
+          sudo install -d /root/isolinux
+          sudo ln -sfn "$ISOLINUX_BIN" /root/isolinux/isolinux.bin
+          sudo ln -sfn "$VESAMENU" /root/isolinux/vesamenu.c32
+          sudo test -e /root/isolinux/isolinux.bin
+          sudo test -e /root/isolinux/vesamenu.c32
 
       - name: Configure Debian Live
         run: |
@@ -42,21 +68,20 @@ jobs:
             --mirror-binary https://deb.debian.org/debian/ \
             --bootappend-live "boot=live components locales=fr_FR.UTF-8 keyboard-layouts=fr"
 
-      - name: Provide Syslinux files at paths expected by live-build
-        run: |
-          sudo mkdir -p /root/isolinux
-          sudo ln -sf /usr/lib/ISOLINUX/isolinux.bin /root/isolinux/isolinux.bin
-          sudo ln -sf /usr/lib/syslinux/modules/bios/vesamenu.c32 /root/isolinux/vesamenu.c32
-
       - name: Build ISO
         run: sudo lb build
 
-      - name: Rename image and create checksum
+      - name: Validate ISO and create checksum
+        shell: bash
         run: |
+          set -euo pipefail
           ISO="$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
           test -n "$ISO"
           mv "$ISO" NOVA-OS-amd64-live.iso
+          test "$(stat -c%s NOVA-OS-amd64-live.iso)" -gt 100000000
+          xorriso -indev NOVA-OS-amd64-live.iso -report_el_torito as_mkisofs
           sha256sum NOVA-OS-amd64-live.iso > NOVA-OS-amd64-live.iso.sha256
+          sha256sum --check NOVA-OS-amd64-live.iso.sha256
 
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
