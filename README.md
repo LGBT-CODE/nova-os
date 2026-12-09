@@ -21,7 +21,7 @@ Fournir une image ISO démarrable depuis une clé USB, sans installation automat
 - Architecture construite : amd64
 - Bureau : XFCE
 - Langue et clavier par défaut : français
-- Démarrage : BIOS/Legacy et UEFI 64 bits via ISO hybride
+- Démarrage visé pour la première image : BIOS/Legacy (Syslinux). La compatibilité UEFI n'est pas encore validée.
 - Réseau : NetworkManager et firmwares courants
 
 ## Limites de compatibilité connues
