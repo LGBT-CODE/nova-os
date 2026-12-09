@@ -1,4 +1,7 @@
 linux-image-amd64
+# Bootloader files required by Debian Live
+isolinux
+syslinux-common
 # Lightweight XFCE desktop
 xserver-xorg
 xfce4
