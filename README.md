@@ -17,7 +17,7 @@ Fournir une image ISO démarrable depuis une clé USB, sans installation automat
 
 ## Choix techniques
 
-- Base : Debian 13 (Trixie) Live
+- Base : Debian 12 (Bookworm) Live
 - Architecture construite : amd64
 - Bureau : XFCE
 - Langue et clavier par défaut : français
