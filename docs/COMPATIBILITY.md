@@ -9,7 +9,7 @@ Intel Celeron N2840, 2 Go de RAM, démarrage USB, clé USB 32 Go.
 3. Le modèle exact de la carte Wi-Fi reste inconnu.
 
 ## Image initiale
-Le workflow produit une image Debian Live amd64 hybride (BIOS + UEFI 64 bits). Elle n'est pas garantie compatible avec un firmware UEFI 32 bits.
+La configuration actuelle utilise Syslinux : elle vise le démarrage BIOS/Legacy. La prise en charge UEFI (32 ou 64 bits) n'est pas encore intégrée ni validée. Ne pas supposer que le choix « UEFI OS » fonctionnera avec cette première image.
 
 ## Sécurité
 Démarrer sur l'entrée USB Live uniquement. Ne pas lancer d'installateur. Sauvegarder les données importantes avant tout futur test d'installation.
