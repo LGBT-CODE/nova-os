@@ -1,7 +1,0 @@
-#!/bin/sh
-set -eu
-mkdir -p /root/isolinux
-cp /usr/lib/ISOLINUX/isolinux.bin /root/isolinux/isolinux.bin
-cp /usr/lib/syslinux/modules/bios/vesamenu.c32 /root/isolinux/vesamenu.c32
-test -s /root/isolinux/isolinux.bin
-test -s /root/isolinux/vesamenu.c32
