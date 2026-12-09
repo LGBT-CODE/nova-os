@@ -40,6 +40,10 @@ jobs:
           # current Debian/Ubuntu package locations.
           install -m 0644 /usr/lib/ISOLINUX/isolinux.bin config/bootloaders/isolinux/isolinux.bin
           install -m 0644 /usr/lib/syslinux/modules/bios/vesamenu.c32 config/bootloaders/isolinux/vesamenu.c32
+          # Include the core Syslinux module required by isolinux at boot.
+          install -m 0644 /usr/lib/syslinux/modules/bios/ldlinux.c32 config/bootloaders/isolinux/ldlinux.c32
+          # Keep the companion COM32 modules beside the menu modules.
+          cp -a /usr/lib/syslinux/modules/bios/libcom32.c32 /usr/lib/syslinux/modules/bios/libutil.c32 config/bootloaders/isolinux/
 
           # Debian mode does not generate bootlogo, but this live-build
           # version unconditionally unpacks it. Supply a valid empty cpio.
@@ -48,6 +52,7 @@ jobs:
 
           test -s config/bootloaders/isolinux/isolinux.bin
           test -s config/bootloaders/isolinux/vesamenu.c32
+          test -s config/bootloaders/isolinux/ldlinux.c32
           test -s config/bootloaders/isolinux/bootlogo
           file config/bootloaders/isolinux/isolinux.bin config/bootloaders/isolinux/vesamenu.c32 config/bootloaders/isolinux/bootlogo
 
