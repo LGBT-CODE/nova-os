@@ -1,0 +1,52 @@
+# Desktop and language
+task-xfce-desktop
+xfce4
+xfce4-terminal
+xfce4-whiskermenu-plugin
+lightdm
+lightdm-gtk-greeter
+locales
+keyboard-configuration
+console-setup
+fonts-dejavu
+fonts-noto-core
+
+# Network and firmware
+network-manager
+network-manager-gnome
+wpasupplicant
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-misc-nonfree
+
+# Sound, graphics and removable media
+pipewire
+wireplumber
+pavucontrol
+udisks2
+gvfs
+gvfs-backends
+udisks2
+
+# Everyday lightweight applications
+firefox-esr
+mousepad
+thunar
+file-roller
+ristretto
+parole
+xfce4-screenshooter
+xfce4-taskmanager
+xfce4-power-manager
+xfce4-notifyd
+xfce4-pulseaudio-plugin
+
+# Appearance and utilities
+papirus-icon-theme
+arc-theme
+adwaita-qt
+network-manager
+sudo
