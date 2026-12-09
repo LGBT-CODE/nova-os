@@ -70,6 +70,21 @@ jobs:
             --mirror-binary https://deb.debian.org/debian/ \
             --bootappend-live "boot=live components locales=fr_FR.UTF-8 keyboard-layouts=fr"
 
+      - name: Add compatibility wrapper for Debian's modern rsvg-convert
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p config/includes.chroot/usr/bin
+          cat > config/includes.chroot/usr/bin/rsvg <<'EOF'
+          #!/bin/sh
+          set -eu
+          # live-build still calls the removed legacy `rsvg` CLI with fixed
+          # splash.svg/splash.png names; Debian Bookworm provides rsvg-convert.
+          exec /usr/bin/rsvg-convert --format png --height 480 --width 640 --output splash.png splash.svg
+          EOF
+          chmod 0755 config/includes.chroot/usr/bin/rsvg
+          test -x config/includes.chroot/usr/bin/rsvg
+
       - name: Build ISO
         run: sudo lb build
 
