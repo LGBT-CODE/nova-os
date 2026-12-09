@@ -2,6 +2,7 @@ linux-image-amd64
 # Required by Debian Live's local Syslinux theme and hybrid ISO finalization
 isolinux
 syslinux-utils
+librsvg2-bin
 # Lightweight XFCE desktop
 xserver-xorg
 xfce4
