@@ -65,7 +65,6 @@ jobs:
             --archive-areas "main contrib non-free non-free-firmware" \
             --debian-installer false \
             --security false \
-            --linux-packages none \
             --mirror-bootstrap https://deb.debian.org/debian/ \
             --mirror-chroot https://deb.debian.org/debian/ \
             --mirror-binary https://deb.debian.org/debian/ \
