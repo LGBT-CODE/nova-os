@@ -1,0 +1,42 @@
+#!/bin/sh
+set -eu
+
+# Set French locale and timezone-independent defaults.
+if ! grep -q '^fr_FR.UTF-8 UTF-8' /etc/locale.gen; then
+  printf '\nfr_FR.UTF-8 UTF-8\n' >> /etc/locale.gen
+fi
+locale-gen
+update-locale LANG=fr_FR.UTF-8
+
+# Install NOVA wallpaper and GTK defaults.
+install -D -m 0644 /usr/share/backgrounds/nova/nova-wallpaper.svg /usr/share/backgrounds/xfce/nova-wallpaper.svg 2>/dev/null || true
+mkdir -p /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
+cat > /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xsettings" version="1.0">
+  <property name="Net" type="empty">
+    <property name="ThemeName" type="string" value="Arc-Dark"/>
+    <property name="IconThemeName" type="string" value="Papirus-Dark"/>
+  </property>
+  <property name="Xft" type="empty">
+    <property name="Antialias" type="int" value="1"/>
+    <property name="Hinting" type="int" value="1"/>
+    <property name="HintStyle" type="string" value="hintslight"/>
+  </property>
+</channel>
+EOF
+
+# Provide a clear project identity in the live environment.
+cat > /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-desktop" version="1.0">
+  <property name="desktop" type="empty">
+    <property name="last" type="empty">
+      <property name="single-workspace-mode" type="bool" value="true"/>
+    </property>
+  </property>
+</channel>
+EOF
+
+# Make NetworkManager available in the live session.
+systemctl enable NetworkManager
