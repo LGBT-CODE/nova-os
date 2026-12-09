@@ -29,14 +29,15 @@ jobs:
             grub-pc-bin grub-efi-amd64-bin grub-efi-amd64-signed \
             dosfstools mtools
 
-      - name: Install Syslinux boot files where live-build expects them
+      - name: Vendor complete Syslinux bootloader files into the build config
         run: |
           set -euo pipefail
-          sudo install -D -m 0644 /usr/lib/ISOLINUX/isolinux.bin /root/isolinux/isolinux.bin
-          sudo install -D -m 0644 /usr/lib/syslinux/modules/bios/vesamenu.c32 /root/isolinux/vesamenu.c32
-          sudo test -s /root/isolinux/isolinux.bin
-          sudo test -s /root/isolinux/vesamenu.c32
-          sudo ls -l /root/isolinux/
+          test -d /usr/share/live/build/bootloaders/isolinux
+          mkdir -p config/bootloaders/isolinux
+          cp -aL /usr/share/live/build/bootloaders/isolinux/. config/bootloaders/isolinux/
+          test -s config/bootloaders/isolinux/isolinux.bin
+          test -s config/bootloaders/isolinux/vesamenu.c32
+          find config/bootloaders/isolinux -maxdepth 1 -type f -printf '%f\\n' | sort
 
       - name: Configure Debian Live
         run: |
@@ -54,16 +55,6 @@ jobs:
             --mirror-chroot https://deb.debian.org/debian/ \
             --mirror-binary https://deb.debian.org/debian/ \
             --bootappend-live "boot=live components locales=fr_FR.UTF-8 keyboard-layouts=fr"
-
-      - name: Restore Syslinux files immediately before build
-        run: |
-          set -euo pipefail
-          sudo mkdir -p /root/isolinux
-          sudo install -m 0644 /usr/lib/ISOLINUX/isolinux.bin /root/isolinux/isolinux.bin
-          sudo install -m 0644 /usr/lib/syslinux/modules/bios/vesamenu.c32 /root/isolinux/vesamenu.c32
-          sudo ls -l /root/isolinux/
-          sudo test -s /root/isolinux/isolinux.bin
-          sudo test -s /root/isolinux/vesamenu.c32
 
       - name: Build ISO
         run: sudo lb build
