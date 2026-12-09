@@ -44,8 +44,8 @@ jobs:
 
       - name: Fix Debian Live Syslinux compatibility paths
         run: |
-          mkdir -p config/hooks/normal
-          cat > config/hooks/normal/999-fix-syslinux-paths.hook.chroot <<'EOF'
+          sudo mkdir -p config/hooks/normal
+          sudo tee config/hooks/normal/999-fix-syslinux-paths.hook.chroot > /dev/null <<'EOF'
           #!/bin/sh
           set -e
           mkdir -p /lib/syslinux
@@ -54,7 +54,7 @@ jobs:
             ln -sf "/usr/lib/syslinux/modules/bios/$file" "/lib/syslinux/$file"
           done
           EOF
-          chmod +x config/hooks/normal/999-fix-syslinux-paths.hook.chroot
+          sudo chmod +x config/hooks/normal/999-fix-syslinux-paths.hook.chroot
 
       - name: Build ISO
         run: sudo lb build
