@@ -29,6 +29,9 @@ jobs:
             grub-pc-bin grub-efi-amd64-bin grub-efi-amd64-signed \
             dosfstools mtools
 
+      - name: Make the chroot bootloader hook executable
+        run: chmod +x config/hooks/live/999-fix-syslinux.hook.chroot
+
       - name: Configure Debian Live
         run: |
           sudo lb config \
