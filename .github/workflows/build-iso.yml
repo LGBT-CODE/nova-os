@@ -42,19 +42,11 @@ jobs:
             --mirror-binary https://deb.debian.org/debian/ \
             --bootappend-live "boot=live components locales=fr_FR.UTF-8 keyboard-layouts=fr"
 
-      - name: Fix Debian Live Syslinux compatibility paths
+      - name: Provide Syslinux files at paths expected by live-build
         run: |
-          sudo mkdir -p config/hooks/normal
-          sudo tee config/hooks/normal/999-fix-syslinux-paths.hook.chroot > /dev/null <<'EOF'
-          #!/bin/sh
-          set -e
-          mkdir -p /lib/syslinux
-          ln -sf /usr/lib/ISOLINUX/isolinux.bin /lib/syslinux/isolinux.bin
-          for file in vesamenu.c32 ldlinux.c32 libcom32.c32 libgpl.c32 libmenu.c32 libutil.c32; do
-            ln -sf "/usr/lib/syslinux/modules/bios/$file" "/lib/syslinux/$file"
-          done
-          EOF
-          sudo chmod +x config/hooks/normal/999-fix-syslinux-paths.hook.chroot
+          sudo mkdir -p /root/isolinux
+          sudo ln -sf /usr/lib/ISOLINUX/isolinux.bin /root/isolinux/isolinux.bin
+          sudo ln -sf /usr/lib/syslinux/modules/bios/vesamenu.c32 /root/isolinux/vesamenu.c32
 
       - name: Build ISO
         run: sudo lb build
