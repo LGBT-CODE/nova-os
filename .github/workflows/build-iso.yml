@@ -25,12 +25,31 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             live-build debootstrap debian-archive-keyring \
-            squashfs-tools xorriso isolinux syslinux-common syslinux \
+            squashfs-tools xorriso isolinux syslinux-common syslinux cpio \
             grub-pc-bin grub-efi-amd64-bin grub-efi-amd64-signed \
             dosfstools mtools
 
-      - name: Make the chroot bootloader hook executable
-        run: chmod +x config/hooks/live/999-fix-syslinux.hook.chroot
+      - name: Prepare local Syslinux bootloader configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p config/bootloaders/isolinux
+          cp -a /usr/share/live/build/bootloaders/isolinux/. config/bootloaders/isolinux/
+
+          # Debian/Ubuntu now store these two binaries outside the old paths
+          # referenced by live-build's bundled symlinks.
+          ln -sfn /usr/lib/ISOLINUX/isolinux.bin config/bootloaders/isolinux/isolinux.bin
+          ln -sfn /usr/lib/syslinux/modules/bios/vesamenu.c32 config/bootloaders/isolinux/vesamenu.c32
+
+          # Debian mode does not generate bootlogo, but this live-build
+          # version unconditionally unpacks it. Supply a valid empty cpio.
+          mkdir -p /tmp/nova-empty-bootlogo
+          (cd /tmp/nova-empty-bootlogo && printf '' | cpio -o -H newc > "$GITHUB_WORKSPACE/config/bootloaders/isolinux/bootlogo")
+
+          test -s config/bootloaders/isolinux/isolinux.bin
+          test -s config/bootloaders/isolinux/vesamenu.c32
+          test -s config/bootloaders/isolinux/bootlogo
+          file config/bootloaders/isolinux/isolinux.bin config/bootloaders/isolinux/vesamenu.c32 config/bootloaders/isolinux/bootlogo
 
       - name: Configure Debian Live
         run: |
@@ -40,6 +59,9 @@ jobs:
             --distribution bookworm \
             --architectures amd64 \
             --binary-images iso-hybrid \
+            --bootloader syslinux \
+            --memtest none \
+            --firmware-chroot false \
             --archive-areas "main contrib non-free non-free-firmware" \
             --debian-installer false \
             --security false \
@@ -48,16 +70,6 @@ jobs:
             --mirror-chroot https://deb.debian.org/debian/ \
             --mirror-binary https://deb.debian.org/debian/ \
             --bootappend-live "boot=live components locales=fr_FR.UTF-8 keyboard-layouts=fr"
-
-      - name: Restore Syslinux files after live-build configuration
-        run: |
-          set -euo pipefail
-          sudo mkdir -p /root/isolinux
-          sudo install -m 0644 /usr/lib/ISOLINUX/isolinux.bin /root/isolinux/isolinux.bin
-          sudo install -m 0644 /usr/lib/syslinux/modules/bios/vesamenu.c32 /root/isolinux/vesamenu.c32
-          sudo test -s /root/isolinux/isolinux.bin
-          sudo test -s /root/isolinux/vesamenu.c32
-          sudo ls -l /root/isolinux/
 
       - name: Build ISO
         run: sudo lb build
