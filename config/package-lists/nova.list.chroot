@@ -1,17 +1,24 @@
-# Desktop and language
-task-xfce-desktop
+# Lightweight XFCE desktop
+xserver-xorg
 xfce4
+xfce4-session
+xfdesktop4
+xfwm4
+xfce4-panel
 xfce4-terminal
 xfce4-whiskermenu-plugin
 lightdm
 lightdm-gtk-greeter
+dbus-x11
+
+# French language and fonts
 locales
 keyboard-configuration
 console-setup
 fonts-dejavu
 fonts-noto-core
 
-# Network and firmware
+# Network and common wireless firmware
 network-manager
 network-manager-gnome
 wpasupplicant
@@ -22,16 +29,15 @@ firmware-atheros
 firmware-brcm80211
 firmware-misc-nonfree
 
-# Sound, graphics and removable media
+# Sound and removable media
 pipewire
 wireplumber
 pavucontrol
 udisks2
 gvfs
 gvfs-backends
-udisks2
 
-# Everyday lightweight applications
+# Lightweight everyday applications
 firefox-esr
 mousepad
 thunar
@@ -44,9 +50,6 @@ xfce4-power-manager
 xfce4-notifyd
 xfce4-pulseaudio-plugin
 
-# Appearance and utilities
+# Appearance
 papirus-icon-theme
 arc-theme
-adwaita-qt
-network-manager
-sudo
