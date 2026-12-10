@@ -19,6 +19,14 @@ lightdm
 lightdm-gtk-greeter
 dbus-x11
 
+# Fallback graphics drivers (used if the main driver fails to start X)
+xserver-xorg-video-fbdev
+xserver-xorg-video-vesa
+
+# Diagnostic tools (nova-diag) and sudo for the live user
+pciutils
+sudo
+
 # French language and fonts
 locales
 keyboard-configuration

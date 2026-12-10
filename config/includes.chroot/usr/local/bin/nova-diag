@@ -1,0 +1,36 @@
+#!/bin/sh
+# NOVA OS - diagnostic rapide, a lancer depuis la console : nova-diag
+# Affiche l'essentiel pour comprendre pourquoi le bureau ne demarre pas.
+
+echo "=== NOVA-DIAG ==="
+
+echo "--- 1. Mode de demarrage ---"
+if [ -d /sys/firmware/efi ]; then
+  echo "UEFI $(cat /sys/firmware/efi/fw_platform_size 2>/dev/null) bits"
+else
+  echo "BIOS classique (legacy)"
+fi
+
+echo "--- 2. Carte graphique ---"
+lspci -nnk 2>/dev/null | grep -A3 -i -E 'vga|display' | head -8
+
+echo "--- 3. Interface graphique (LightDM) ---"
+systemctl is-active lightdm 2>&1
+journalctl -b -u lightdm --no-pager 2>/dev/null | tail -8
+
+echo "--- 4. Erreurs Xorg ---"
+for f in /var/log/Xorg.0.log /var/log/lightdm/x-0.log; do
+  if [ -r "$f" ]; then
+    echo "[$f]"
+    grep -E '\(EE\)' "$f" | head -8
+  fi
+done
+
+echo "--- 5. Noyau (graphique / firmware) ---"
+dmesg 2>/dev/null | grep -i -E 'i915|drm|gpu|firmware.*fail' | tail -8
+
+echo "--- 6. Stockage et reseau ---"
+lsblk -o NAME,SIZE,TYPE,TRAN 2>/dev/null | head -10
+ip -brief link 2>/dev/null | head -5
+
+echo "=== Fin. Prends l'ecran en photo (Shift+PageUp pour remonter) ==="

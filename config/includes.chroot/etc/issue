@@ -1,0 +1,6 @@
+NOVA OS (Live USB) - \n \l
+
+Connexion : user    Mot de passe : live
+(rien ne s'affiche quand on tape le mot de passe, c'est normal)
+Diagnostic : tape  nova-diag
+
