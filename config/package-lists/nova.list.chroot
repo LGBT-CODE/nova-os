@@ -7,7 +7,7 @@ isolinux
 syslinux-utils
 librsvg2-bin
 
-# Light graphical base: X + Openbox + LXQt panel and tools
+# Light graphical base: X + Openbox + LXQt
 xserver-xorg-core
 xserver-xorg-input-libinput
 xserver-xorg-video-fbdev
@@ -21,7 +21,7 @@ lxqt-panel
 lxqt-session
 pcmanfm-qt
 qterminal
-featurepad
+feathernotes
 lightdm
 lightdm-gtk-greeter
 dbus-x11
@@ -40,7 +40,7 @@ keyboard-configuration
 console-setup
 fonts-dejavu-core
 
-# Network (light) and common wireless firmware
+# Network and common wireless firmware
 network-manager
 network-manager-gnome
 wpasupplicant
@@ -53,17 +53,14 @@ firmware-misc-nonfree
 
 # Sound (light) and removable media
 alsa-utils
-pavucontrol-qt
 pulseaudio
 udisks2
 gvfs
 
-# Light browser (much lighter than Firefox) and a few small tools
-midori
+# Light browser and video player
+falkon
 mpv
 yt-dlp
-lxqt-archiver
-lximage-qt
 
 # Appearance (small)
 papirus-icon-theme
