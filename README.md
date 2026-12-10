@@ -1,10 +1,10 @@
 # NOVA OS
 
-NOVA OS est un projet de système Linux Live USB léger, en français, avec une interface XFCE personnalisée bleu nuit et violet.
+NOVA OS est un système Linux Debian léger, en français, avec une interface XFCE personnalisée bleu nuit et violet. L'image démarre en mode Live et propose aussi l'installation complète sur un disque choisi par l'utilisateur.
 
 ## Objectif
 
-Fournir une image ISO démarrable depuis une clé USB, sans installation automatique sur le PC. Le système doit pouvoir être essayé en mode Live avant toute décision d'installation.
+Fournir une image ISO démarrable depuis une clé USB, utilisable en mode Live sans modifier les disques. L'image inclut l'installateur Debian Live : l'utilisateur peut installer le système complet sur un disque choisi, avec un système de fichiers normal. Les documents et logiciels installés sont alors conservés après redémarrage ; l'espace disque est utilisé au fur et à mesure, sans réserve fixe de plusieurs centaines de Go.
 
 ## Matériel cible connu
 
@@ -28,7 +28,7 @@ Fournir une image ISO démarrable depuis une clé USB, sans installation automat
 
 Un processeur 64 bits ne garantit pas que le firmware UEFI soit lui aussi 64 bits. Si ce PC possède un UEFI 32 bits, cette image amd64 pourrait ne pas démarrer en mode UEFI. Il faudra alors confirmer le mode de démarrage avant de choisir une image adaptée.
 
-Le stockage interne n'est pas encore identifié. Le mode Live est donc la première cible : ne pas lancer d'installation sur disque.
+Le stockage interne n'est pas encore identifié. Pendant l'installation, choisir explicitement le disque externe destiné à NOVA OS et vérifier son modèle/capacité avant de valider le partitionnement : le disque choisi sera formaté et son contenu effacé. Ne pas sélectionner le disque interne du PC.
 
 ## Construction
 
