@@ -56,7 +56,7 @@ jobs:
           test -s config/bootloaders/isolinux/bootlogo
           file config/bootloaders/isolinux/isolinux.bin config/bootloaders/isolinux/vesamenu.c32 config/bootloaders/isolinux/bootlogo
 
-      - name: Configure Debian Live
+      - name: Configure Debian Live with the live installer
         run: |
           sudo lb config \
             --mode debian \
@@ -69,7 +69,7 @@ jobs:
             --memtest none \
             --firmware-chroot false \
             --archive-areas "main contrib non-free non-free-firmware" \
-            --debian-installer false \
+            --debian-installer live \
             --security false \
             --mirror-bootstrap https://deb.debian.org/debian/ \
             --mirror-chroot https://deb.debian.org/debian/ \
@@ -100,18 +100,18 @@ jobs:
           set -euo pipefail
           ISO="$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
           test -n "$ISO"
-          mv "$ISO" NOVA-OS-amd64-live.iso
-          test "$(stat -c%s NOVA-OS-amd64-live.iso)" -gt 100000000
-          xorriso -indev NOVA-OS-amd64-live.iso -report_el_torito as_mkisofs
-          sha256sum NOVA-OS-amd64-live.iso > NOVA-OS-amd64-live.iso.sha256
-          sha256sum --check NOVA-OS-amd64-live.iso.sha256
+          mv "$ISO" NOVA-OS-amd64-live-installer.iso
+          test "$(stat -c%s NOVA-OS-amd64-live-installer.iso)" -gt 100000000
+          xorriso -indev NOVA-OS-amd64-live-installer.iso -report_el_torito as_mkisofs
+          sha256sum NOVA-OS-amd64-live-installer.iso > NOVA-OS-amd64-live-installer.iso.sha256
+          sha256sum --check NOVA-OS-amd64-live-installer.iso.sha256
 
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NOVA-OS-amd64-live
+          name: NOVA-OS-amd64-live-installer
           path: |
-            NOVA-OS-amd64-live.iso
-            NOVA-OS-amd64-live.iso.sha256
+            NOVA-OS-amd64-live-installer.iso
+            NOVA-OS-amd64-live-installer.iso.sha256
           if-no-files-found: error
           retention-days: 14
