@@ -63,6 +63,7 @@ jobs:
             --ignore-system-defaults \
             --distribution bookworm \
             --architectures amd64 \
+            --initsystem systemd \
             --binary-images iso-hybrid \
             --bootloader syslinux \
             --memtest none \
