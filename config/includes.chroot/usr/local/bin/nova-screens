@@ -1,0 +1,8 @@
+#!/bin/sh
+# NOVA Light : met l'ecran externe en principal et l'ecran du PC en second ecran.
+sleep 2
+INTERNAL=$(xrandr | awk '/^(eDP|LVDS)[^ ]* connected/ {print $1; exit}')
+EXTERNAL=$(xrandr | awk '/^(HDMI|DP|VGA)[^ ]* connected/ {print $1; exit}')
+if [ -n "$EXTERNAL" ] && [ -n "$INTERNAL" ]; then
+  xrandr --output "$EXTERNAL" --primary --auto --output "$INTERNAL" --auto --left-of "$EXTERNAL"
+fi

@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+# NOVA Light : rend les scripts executables, coupe les services inutiles, bureau par defaut
+chmod 0755 /usr/local/bin/nova-screens /usr/local/bin/nova-diag 2>/dev/null || true
+for s in bluetooth.service cups.service cups-browsed.service avahi-daemon.service ModemManager.service apt-daily.timer apt-daily-upgrade.timer man-db.timer; do
+  systemctl disable "$s" 2>/dev/null || true
+  systemctl mask "$s" 2>/dev/null || true
+done
+systemctl enable zramswap.service 2>/dev/null || true
+systemctl enable earlyoom.service 2>/dev/null || true
+mkdir -p /etc/lightdm/lightdm.conf.d
+cat > /etc/lightdm/lightdm.conf.d/50-nova.conf <<EOF
+[Seat:*]
+autologin-user=user
+autologin-session=lxqt
+EOF

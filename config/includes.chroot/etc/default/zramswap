@@ -1,0 +1,4 @@
+# NOVA Light : swap compresse en RAM
+ALGO=zstd
+PERCENT=60
+PRIORITY=100

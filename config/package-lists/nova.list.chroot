@@ -1,40 +1,46 @@
 linux-image-amd64
-# Keep Debian Live on systemd; the sysvinit backend can remove LightDM.
+# Keep Debian Live on systemd
 systemd-sysv
 live-config-systemd
 # Required by Debian Live's local Syslinux theme and hybrid ISO finalization
 isolinux
 syslinux-utils
 librsvg2-bin
-# Lightweight XFCE desktop
-xserver-xorg
-xfce4
-xfce4-session
-xfdesktop4
-xfwm4
-xfce4-panel
-xfce4-terminal
-xfce4-whiskermenu-plugin
+
+# Light graphical base: X + Openbox + LXQt panel and tools
+xserver-xorg-core
+xserver-xorg-input-libinput
+xserver-xorg-video-fbdev
+xserver-xorg-video-vesa
+xserver-xorg-video-intel
+xinit
+x11-xserver-utils
+openbox
+lxqt-core
+lxqt-panel
+lxqt-session
+pcmanfm-qt
+qterminal
+featurepad
 lightdm
 lightdm-gtk-greeter
 dbus-x11
+arandr
 
-# Fallback graphics drivers (used if the main driver fails to start X)
-xserver-xorg-video-fbdev
-xserver-xorg-video-vesa
-
-# Diagnostic tools (nova-diag) and sudo for the live user
-pciutils
+# Memory and performance helpers
+zram-tools
+preload
+earlyoom
 sudo
+pciutils
 
 # French language and fonts
 locales
 keyboard-configuration
 console-setup
-fonts-dejavu
-fonts-noto-core
+fonts-dejavu-core
 
-# Network and common wireless firmware
+# Network (light) and common wireless firmware
 network-manager
 network-manager-gnome
 wpasupplicant
@@ -45,27 +51,19 @@ firmware-atheros
 firmware-brcm80211
 firmware-misc-nonfree
 
-# Sound and removable media
-pipewire
-wireplumber
-pavucontrol
+# Sound (light) and removable media
+alsa-utils
+pavucontrol-qt
+pulseaudio
 udisks2
 gvfs
-gvfs-backends
 
-# Lightweight everyday applications
-firefox-esr
-mousepad
-thunar
-file-roller
-ristretto
-parole
-xfce4-screenshooter
-xfce4-taskmanager
-xfce4-power-manager
-xfce4-notifyd
-xfce4-pulseaudio-plugin
+# Light browser (much lighter than Firefox) and a few small tools
+midori
+mpv
+yt-dlp
+lxqt-archiver
+lximage-qt
 
-# Appearance
+# Appearance (small)
 papirus-icon-theme
-arc-theme
